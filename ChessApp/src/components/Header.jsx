@@ -1,21 +1,34 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { AuthContext } from '../context/AuthContext';
 
 // Header using a Bootstrap navbar so the toggler icon renders correctly
 function Header() {
+  const { username, logout } = useContext(AuthContext);
+
   return (
     <nav className="navbar navbar-light bg-light border-bottom">
-      <div className="container-fluid d-flex justify-content-start align-items-center ms-2 me-4">
-        <button
-          className="navbar-toggler me-4"
-          type="button"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#offcanvasMenu"
-          aria-controls="offcanvasMenu"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        <img src="/images/chess_title_icon.png" alt="Chess Icon" className="img-fluid me-2" style={{ width: '40px', height: '40px' }} />
-        <span className="navbar-brand mb-0 h1">Chess App</span>
+      <div className="container-fluid d-flex justify-content-between align-items-center ms-2 me-4">
+        <div className="d-flex justify-content-start align-items-center">
+          <button
+            className="navbar-toggler me-4"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasMenu"
+            aria-controls="offcanvasMenu"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+          <img src="/images/chess_title_icon.png" alt="Chess Icon" className="img-fluid me-2" style={{ width: '40px', height: '40px' }} />
+          <span className="navbar-brand mb-0 h1">Chess App</span>
+        </div>
+
+        {/* User Info */}
+        <div className="d-flex align-items-center gap-3">
+          <span className="text-muted">Welcome, <strong>{username}</strong></span>
+          <button className="btn btn-outline-danger btn-sm" onClick={logout}>
+            Logout
+          </button>
+        </div>
       </div>
 
       {/* offcanvas menu definition */}
